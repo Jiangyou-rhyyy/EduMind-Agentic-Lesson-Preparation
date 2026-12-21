@@ -1,0 +1,8 @@
+langchain==0.3.26
+langchain-core==0.3.66
+langgraph==0.4.8
+langgraph-checkpoint==2.0.26
+langgraph-prebuilt==0.2.2
+langgraph-sdk==0.1.70
+neo4j==5.28.2
+python-dotenv>=1.0,<2

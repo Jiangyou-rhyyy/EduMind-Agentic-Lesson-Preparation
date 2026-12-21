@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "lr": 0.0001,
+  "accumulation": 8,
+  "max_steps": 150,
+  "eval_steps": 25,
+  "patience": 3,
+  "min_delta": 0.002,
+  "lambda_dep": 0.5,
+  "max_length": 4096,
+  "image_max_pixels": 131072,
+  "video_min_pixels": 32768,
+  "video_max_pixels": 65536,
+  "pilot_trajectories": 40,
+  "smoke_steps": 5,
+  "max_new_tokens": 288,
+  "max_tool_rounds": 2,
+  "max_tool_calls": 6,
+  "expected_e1_index_sha256": ""
+}

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 380" width="1320" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">EduMind 三阶段后训练</title>
+  <desc id="desc">E1 检索教学材料，Planner 按先修顺序编写讲解，Verifier 核验原子事实并反馈错误。第三阶段冻结前两者，通过 GRPO 训练独立的核验适配器。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #142e46; text-anchor: middle }
+    .title { font-weight: 700; font-size: 27px; text-anchor: start }
+    .num { font-size: 20px; fill: white; font-weight: 700 }
+    .sub { font-size: 19px; fill: #475e74; text-anchor: start }
+    .label { font-size: 19px; font-weight: 500 }
+    .op { font-size: 21px; font-weight: 650 }
+    .out { font-size: 21px; font-weight: 600; fill: white }
+    .blue { fill: #295ca1 } .green { fill: #047665 } .purple { fill: #6952a3 }
+    .wire { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5 }
+  </style>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6.6" refY="4" orient="auto">
+      <path d="M0 0 7 4 0 8 1.5 4Z" fill="#546e85"/>
+    </marker>
+    <g id="sample" stroke="#8066bb" stroke-width="2.6" fill="white">
+      <path d="M0 0H113"/>
+      <circle cx="0" r="6"/><circle cx="37" r="6"/><circle cx="74" r="6"/><circle cx="113" r="6" fill="#8066bb"/>
+    </g>
+  </defs>
+  <rect width="1320" height="380" rx="20" fill="#f7f9fc"/>
+  <path d="M440 28V282 M880 28V282" stroke="#d4dfe9" stroke-width="1.5"/>
+  <g transform="translate(20 0)">
+    <rect x="12" y="26" width="44" height="36" rx="9" class="blue"/>
+    <text x="34" y="51" class="num">01</text>
+    <text x="71" y="54" class="title">多模态检索对齐</text>
+    <text x="12" y="91" class="sub">用知识点关联不同形式的教学材料</text>
+    <g stroke="#3267aa" class="wire">
+      <g transform="translate(32 119)">
+        <path d="M1 0H23L34 11V37H1Z M23 0V11H34 M8 18H26 M8 25H26 M8 32H19"/>
+      </g>
+      <g transform="translate(128 121)">
+        <rect width="39" height="32" rx="4"/><circle cx="28" cy="9" r="3.5"/>
+        <path d="M1 27 12 14 22 24 28 19 39 30"/>
+      </g>
+      <g transform="translate(227 120)">
+        <path d="M0 0H43 M3 0V27H40V0 M21 27V35 M13 37 21 33 29 37 M10 18 17 12 23 16 33 7"/>
+      </g>
+      <g transform="translate(327 121)">
+        <rect width="42" height="32" rx="5"/><path d="M16 9 28 16 16 23Z" fill="#3267aa"/>
+      </g>
+    </g>
+    <g class="label">
+      <text x="49" y="184">教材</text><text x="148" y="184">插图</text>
+      <text x="248" y="184">课件</text><text x="348" y="184">视频</text>
+    </g>
+    <path d="M49 197V201Q49 210 58 210H339Q348 210 348 201V197 M148 197V210 M248 197V210 M199 210V230" class="wire" stroke="#85a4cb" marker-end="url(#a)"/>
+    <rect x="49" y="235" width="300" height="49" rx="10" fill="#e1ecfa"/>
+    <text x="199" y="267" class="op blue">多正例 InfoNCE</text>
+    <rect x="8" y="309" width="384" height="50" rx="10" class="blue"/>
+    <text x="200" y="342" class="out">检索与教学目标相关的材料</text>
+  </g>
+  <g transform="translate(460 0)">
+    <rect x="12" y="26" width="44" height="36" rx="9" class="green"/>
+    <text x="34" y="51" class="num">02</text>
+    <text x="71" y="54" class="title">教学规划微调</text>
+    <text x="12" y="91" class="sub">按先修关系确定下一步可讲的知识点</text>
+    <g class="wire" stroke="#546e85" marker-end="url(#a)">
+      <path d="M120 167H162"/>
+      <path d="M227 167H247Q260 167 260 154V148Q260 135 273 135H298"/>
+      <path d="M227 167H247Q260 167 260 180V186Q260 199 273 199H298"/>
+    </g>
+    <g fill="white" stroke="#61ac9e" stroke-width="2">
+      <rect x="12" y="144" width="108" height="46" rx="10"/>
+      <rect x="168" y="144" width="59" height="46" rx="10"/>
+      <rect x="304" y="112" width="82" height="46" rx="10"/>
+      <rect x="304" y="176" width="82" height="46" rx="10"/>
+    </g>
+    <g class="label">
+      <text x="66" y="174">气团移动</text><text x="197" y="174">锋</text>
+      <text x="345" y="142">冷锋</text><text x="345" y="206">暖锋</text>
+    </g>
+    <rect x="49" y="235" width="300" height="49" rx="10" fill="#d9f1ed"/>
+    <text x="199" y="267" class="op green">SFT 交叉熵 + 先修约束</text>
+    <rect x="8" y="309" width="384" height="50" rx="10" class="green"/>
+    <text x="200" y="342" class="out">Planner 组织讲解并按反馈修订</text>
+  </g>
+  <g transform="translate(900 0)">
+    <rect x="12" y="26" width="44" height="36" rx="9" class="purple"/>
+    <text x="34" y="51" class="num">03</text>
+    <text x="71" y="54" class="title">独立事实核验器</text>
+    <text x="12" y="91" class="sub">对同一份讲解采样多份核验报告</text>
+    <g class="wire" stroke="#aa9bcb">
+      <path d="M78 167C104 167 101 125 130 125 M78 167C104 167 101 153 130 153 M78 167C104 167 101 181 130 181 M78 167C104 167 101 209 130 209"/>
+      <path d="M243 125C271 125 267 167 290 167 M243 153C271 153 267 167 290 167 M243 181C271 181 267 167 290 167 M243 209C271 209 267 167 290 167"/>
+    </g>
+    <use href="#sample" x="130" y="125"/><use href="#sample" x="130" y="153"/>
+    <use href="#sample" x="130" y="181"/><use href="#sample" x="130" y="209"/>
+    <g fill="white" stroke="#9b87c3" stroke-width="2">
+      <rect x="12" y="144" width="66" height="46" rx="10"/>
+      <rect x="290" y="133" width="96" height="68" rx="10"/>
+    </g>
+    <g class="label">
+      <text x="45" y="174">讲解</text><text x="338" y="162">全局</text><text x="338" y="188">匹配</text>
+    </g>
+    <rect x="49" y="235" width="300" height="49" rx="10" fill="#ebe5fa"/>
+    <text x="199" y="267" class="op purple">GRPO · 拆解与核验双奖励</text>
+    <rect x="8" y="309" width="384" height="50" rx="10" class="purple"/>
+    <text x="200" y="342" class="out">仅更新 Verifier LoRA</text>
+  </g>
+  <g stroke="#546e85" stroke-width="3.3" fill="none" marker-end="url(#a)">
+    <path d="M421 334H457"/>
+    <path d="M861 334H897"/>
+  </g>
+</svg>

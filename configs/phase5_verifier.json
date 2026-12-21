@@ -1,0 +1,16 @@
+{
+  "group_size": 4,
+  "max_new_tokens": 1024,
+  "lr": 1e-05,
+  "clip": 0.2,
+  "kl_beta": 0.04,
+  "seed": 42,
+  "max_policy_updates": 24,
+  "max_sampled_groups": 48,
+  "updates_per_group": 2,
+  "eval_updates": 6,
+  "weights": {
+    "split": 0.5,
+    "verify": 0.5
+  }
+}

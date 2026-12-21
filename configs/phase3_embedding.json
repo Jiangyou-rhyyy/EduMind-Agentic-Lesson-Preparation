@@ -1,0 +1,17 @@
+{
+  "mining_top_k": 64,
+  "negatives_per_type": 2,
+  "precision": "bfloat16",
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "epochs": 2,
+  "gradient_accumulation_steps": 8,
+  "gradient_checkpointing": true,
+  "temperature": 0.07,
+  "max_sequence_length": 2048,
+  "smoke_optimizer_steps": 20,
+  "seed": 42
+}

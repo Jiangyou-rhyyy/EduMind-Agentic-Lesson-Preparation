@@ -1,0 +1,14 @@
+{
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "lr": 0.0001,
+  "epochs": 2,
+  "accumulation": 8,
+  "max_length": 2048,
+  "smoke_steps": 20,
+  "seed": 42,
+  "image_max_pixels": 262144,
+  "video_min_pixels": 32768,
+  "video_max_pixels": 65536
+}
